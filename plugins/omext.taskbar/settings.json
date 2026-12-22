@@ -1,0 +1,56 @@
+{
+  "title": "Taskbar",
+  "icon": "󰖯",
+  "order": 20,
+  "description": "The windows in a small taskbar at the bottom edge.",
+  "switch": {
+    "checked": "omarchy plugin list --json | jq -e '.[] | select(.id == \"omext.taskbar\") | .enabled' >/dev/null",
+    "toggle": "if omarchy plugin list --json | jq -e '.[] | select(.id == \"omext.taskbar\") | .enabled' >/dev/null; then omarchy plugin disable omext.taskbar >/dev/null; else omarchy plugin enable omext.taskbar >/dev/null; fi"
+  },
+  "settings": [
+    {
+      "type": "choice",
+      "file": "taskbar",
+      "key": "iconSize",
+      "default": null,
+      "label": "Icon size",
+      "choices": [
+        [
+          null,
+          "Large"
+        ],
+        [
+          22,
+          "Small"
+        ]
+      ]
+    },
+    {
+      "type": "bool",
+      "file": "taskbar",
+      "key": "group",
+      "default": true,
+      "label": "One icon per app",
+      "description": "Off: an icon for each window."
+    },
+    {
+      "type": "bool",
+      "file": "taskbar",
+      "key": "gatherOnUnplug",
+      "default": false,
+      "label": "Gather on unplug",
+      "description": "When a screen is unplugged, its windows come onto the workspace in front of you."
+    },
+    {
+      "type": "keys",
+      "file": "taskbar",
+      "key": "key",
+      "default": "",
+      "label": "Keyboard key",
+      "description": "Brings the taskbar up with the keyboard on it.",
+      "placeholder": "SUPER + CTRL + J",
+      "after": "hyprctl reload >/dev/null"
+    }
+  ],
+  "links": []
+}

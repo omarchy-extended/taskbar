@@ -1,6 +1,8 @@
 {
   // The omarchy-extended group, in Setup (every omext addon has it; any one keeps it).
   "setup.omext": {"icon": "", "label": "Omarchy Extended", "description": "The omarchy-extended addons, on or off", "aliases": ["omext", "extended"]},
+  // Every omext addon's settings on one page (omext core).
+  "setup.omext.settings": {"icon": "󰒓", "label": "Omarchy Extended: All Settings", "description": "Every omext addon's settings on one page, with search", "action": "omarchy-shell omext.core settings"},
   // The taskbar, on or off.
   "setup.omext.taskbar": {"icon": "󰖯", "label": "Taskbar", "description": "The windows in a small taskbar at the bottom edge, in place of Omarchy's dock", "action": "if omarchy plugin list --json | jq -e '.[] | select(.id == \"omext.taskbar\") | .enabled' >/dev/null; then omarchy plugin disable omext.taskbar >/dev/null; notify-send Taskbar \"Turned off\"; else omarchy plugin enable omext.taskbar >/dev/null && notify-send Taskbar \"Turned on: in place of Omarchy's dock\"; fi", "checked": "omarchy plugin list --json | jq -e '.[] | select(.id == \"omext.taskbar\") | .enabled' >/dev/null"},
   // Gather on unplug, on or off (gatherOnUnplug in ~/.config/omext/taskbar.json).
