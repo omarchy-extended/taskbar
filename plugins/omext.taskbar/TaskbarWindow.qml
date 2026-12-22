@@ -75,8 +75,12 @@ PanelWindow {
   onZoningChanged: if (!zoning) hideTimer.restart()
   readonly property bool up: shown && (revealed || openKey !== "" || held || zoning || kbOn || menuFor !== null)
 
-  readonly property int iconSize: Math.round(22 * Style.fontScale)
-  readonly property int slot: iconSize + Style.space(12)
+  // The icons' size: 28 by default, or iconSize in ~/.config/omext/taskbar.json
+  // (the Omarchy menu's "Taskbar: Small Icons" sets 22).
+  readonly property int iconSize: Math.round((taskbar && taskbar.config.iconSize > 0 ? taskbar.config.iconSize : 28) * Style.fontScale)
+  readonly property int slot: iconSize + Style.space(14)
+  // Under an app: a round dot when it runs, a wider line when it's focused.
+  readonly property int dot: Math.max(4, Math.round(iconSize * 0.18))
   readonly property int gap: Style.space(6)
   readonly property color text: Commons.Color.popups.text
   readonly property color accent: Commons.Color.accent
@@ -832,11 +836,11 @@ PanelWindow {
       border.color: Commons.Util.alpha(win.text, 0.35)
       Rectangle { anchors.centerIn: parent; width: parent.width * 0.5; height: Math.max(1.5, parent.height * 0.14); radius: height / 2; color: win.text }
     }
-    Rectangle {  // running somewhere else: a small mark
+    Rectangle {  // running somewhere else: a dimmed dot
       visible: pi.running && !pi.minimized
-      width: Style.space(4); height: 3; radius: 1.5
+      width: win.dot; height: win.dot; radius: win.dot / 2
       x: (win.slot - width) / 2
-      y: win.slot - 4
+      y: win.slot - height - 1
       color: win.accent
       opacity: 0.45
     }
@@ -911,14 +915,14 @@ PanelWindow {
       scale: hit.pressed ? 0.9 : hit.containsMouse ? 1.12 : 1
       Behavior on scale { NumberAnimation { duration: 140; easing.type: Easing.OutCubic } }
     }
-    Rectangle {  // focused: a wide accent line; minimized: none
+    Rectangle {  // running: a dot; focused: a wide accent line; minimized: none
       visible: !ti.minimized
-      width: ti.active ? Style.space(12) : Style.space(4)
-      height: 3; radius: 1.5
+      width: ti.active ? Style.space(14) : win.dot
+      height: win.dot; radius: win.dot / 2
       x: ti.leftRoom + (win.slot - width) / 2
-      y: win.slot - 4
+      y: win.slot - height - 1
       color: win.accent
-      opacity: ti.active ? 1 : 0.45
+      opacity: ti.active ? 1 : 0.7
       Behavior on width { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } }
     }
     Rectangle {  // several windows: how many

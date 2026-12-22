@@ -20,8 +20,8 @@ Left to right:
    taskbar's left end, in place of the one on the top bar. Its menu opens
    centred above the taskbar, and the taskbar's own clicks still work under it.
 1. **The windows in front of you**, on the workspaces your screens show now
-   (with a little room between one workspace and the next). The focused one has
-   a wide accent line.
+   (with a little room between one workspace and the next). Each has a dot
+   under it; the focused one has a wide accent line instead.
 2. **The minimized windows**, dimmed. A click brings one back onto the workspace
    in front of you.
 3. **Every other workspace**, framed, with its number small in the corner. Up
@@ -48,6 +48,10 @@ It stays down while a window is fullscreen.
 Extended › Taskbar: Gather on Unplug): when you unplug a screen, the windows that
 were on it come onto the workspace in front of you, instead of staying on its
 workspaces out of sight. It's `gatherOnUnplug` in `~/.config/omext/taskbar.json`.
+
+**Small icons**, if you'd rather (the Omarchy menu › Setup › Omarchy Extended ›
+Taskbar: Small Icons): 22 instead of 28. It's `iconSize` in
+`~/.config/omext/taskbar.json`, any size you like.
 
 ![Start's menu, opened from the round button, centred above the taskbar](screenshots/taskbar-start.webp)
 
